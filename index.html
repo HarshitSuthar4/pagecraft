@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageCraft - Visual Landing Page Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="builder-container">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="logo">
+                <span class="logo-icon">🎨</span>
+                <span>PageCraft</span>
+            </div>
+            <div class="top-actions">
+                <div class="device-switcher">
+                    <button class="device-btn active" data-device="desktop">💻</button>
+                    <button class="device-btn" data-device="tablet">📱</button>
+                    <button class="device-btn" data-device="mobile">📱</button>
+                </div>
+                <button class="action-btn btn-transparent" id="previewBtn">
+                    <span>👁️</span>
+                    <span>Preview</span>
+                </button>
+                <button class="action-btn btn-transparent" id="exportBtn">
+                    <span>💾</span>
+                    <span>Export</span>
+                </button>
+                <button class="action-btn btn-white" id="publishBtn">
+                    <span>🚀</span>
+                    <span>Publish</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Left Sidebar - Components -->
+            <div class="components-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Components</h2>
+                </div>
+                <div class="components-grid">
+                    <div class="component-category">
+                        <h3 class="category-title">Sections</h3>
+                        <div class="component-item" draggable="true" data-component="hero">
+                            <div class="component-icon">🎯</div>
+                            <div class="component-info">
+                                <div class="component-name">Hero Section</div>
+                                <div class="component-desc">Eye-catching header</div>
+                            </div>
+                        </div>
+                        <div class="component-item" draggable="true" data-component="features">
+                            <div class="component-icon">⭐</div>
+                            <div class="component-info">
+                                <div class="component-name">Features Grid</div>
+                                <div class="component-desc">Showcase features</div>
+                            </div>
+                        </div>
+                        <div class="component-item" draggable="true" data-component="cta">
+                            <div class="component-icon">🎪</div>
+                            <div class="component-info">
+                                <div class="component-name">Call to Action</div>
+                                <div class="component-desc">Conversion section</div>
+                            </div>
+                        </div>
+                        <div class="component-item" draggable="true" data-component="testimonials">
+                            <div class="component-icon">💬</div>
+                            <div class="component-info">
+                                <div class="component-name">Testimonials</div>
+                                <div class="component-desc">Social proof</div>
+                            </div>
+                        </div>
+                        <div class="component-item" draggable="true" data-component="pricing">
+                            <div class="component-icon">💰</div>
+                            <div class="component-info">
+                                <div class="component-name">Pricing Table</div>
+                                <div class="component-desc">Show pricing plans</div>
+                            </div>
+                        </div>
+                        <div class="component-item" draggable="true" data-component="footer">
+                            <div class="component-icon">📄</div>
+                            <div class="component-info">
+                                <div class="component-name">Footer</div>
+                                <div class="component-desc">Page footer</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="component-category">
+                        <h3 class="category-title">Templates</h3>
+                        <div class="template-grid">
+                            <div class="template-card" data-template="startup" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">Startup</div>
+                            <div class="template-card" data-template="saas" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">SaaS</div>
+                            <div class="template-card" data-template="agency" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">Agency</div>
+                            <div class="template-card" data-template="ecommerce" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">E-Commerce</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-wrapper desktop" id="canvasWrapper">
+                    <div class="canvas" id="canvas">
+                        <div class="empty-canvas">
+                            <div class="empty-icon">🎨</div>
+                            <div class="empty-title">Start Building Your Landing Page</div>
+                            <div class="empty-text">Drag components from the left panel or choose a template</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Sidebar - Properties -->
+            <div class="properties-panel" id="propertiesPanel">
+                <div class="property-section">
+                    <h3 class="property-title">Quick Start</h3>
+                    <p style="color: #888; font-size: 13px; line-height: 1.6;">
+                        Select a component to edit its properties, or drag components from the left panel to build your page.
+                    </p>
+                </div>
+
+                <div id="dynamicProperties"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="exportModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Export Your Landing Page</h2>
+                <button class="close-modal" id="closeExportModal">×</button>
+            </div>
+            <div>
+                <p style="color: #aaa; margin-bottom: 20px;">Your HTML code is ready! Copy and use it anywhere.</p>
+                <div class="code-block" id="exportedCode">
+                    <code></code>
+                </div>
+                <button class="copy-code-btn" id="copyCodeBtn">📋 Copy to Clipboard</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>  
+</body>
+</html>
