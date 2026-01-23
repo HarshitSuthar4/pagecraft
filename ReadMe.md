@@ -11,6 +11,9 @@ Build professional landing pages without code just by drag & drop and get the HT
 - HTML export
 - 4 Presets of landing page 
 - Preview
+- Toast Notifications
+- Auto Save 
+- Restore work with help of local storage
 
 
 
@@ -21,7 +24,8 @@ Build professional landing pages without code just by drag & drop and get the HT
 
 ## On top of that used AI
 - A touch of AI for exporting HTML logic
-- For colors
+- For colors (Am very bad at designing >_<)
+- and for debuging 
 
 
 ## How to Use
@@ -29,7 +33,6 @@ Build professional landing pages without code just by drag & drop and get the HT
 2. Click to edit text
 3. Customize in right panel
 4. Export HTML code
-
 
 
 ## Hey, my name is Harshit these are my contact details
