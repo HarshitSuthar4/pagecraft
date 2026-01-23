@@ -184,7 +184,7 @@ function createControls(id) {
     `;
 }
 
-// SECTION SELECTION 
+// SECTION  
 function selectSection(section) {
     // Remove previous selection
     document.querySelectorAll('.section').forEach(s => s.classList.remove('selected'));
@@ -270,7 +270,7 @@ function changeAlignment(align) {
     }
 }
 
-//SECTION OPERATIONS 
+// Control of section 
 function deleteSection(id) {
     const section = document.querySelector(`[data-id="${id}"]`);
     if (section && confirm('Delete this section?')) {
@@ -328,7 +328,7 @@ function moveDown(id) {
     }
 }
 
-//DEVICE SWITCHING 
+// change Device View
 function initializeButtons() {
     // Device switcher
     const deviceButtons = document.querySelectorAll('.device-btn');
@@ -408,7 +408,7 @@ function loadTemplate(template) {
     }
 }
 
-//  PREVIEW LOGIC
+//  Preview logic to see how the page is looking 
 function previewPage() {
     const html = generateHTML();
     const previewWindow = window.open('', '_blank');
@@ -422,7 +422,7 @@ function previewPage() {
     }
 }
 
-// EXPORT LOGIC
+// Export HTML logic to let user download or copy the code 
 function exportHTML() {
     const html = generateHTML();
     exportedCode.querySelector('code').textContent = html;
@@ -447,7 +447,7 @@ function copyCode() {
     });
 }
 
-//  HTML GENERATION LOGIC
+//  HTML GENERATION LOGIC (used AI for this:) )
 function generateHTML() {
     const sections = Array.from(canvas.querySelectorAll('.section')).map(section => {
         const clone = section.cloneNode(true);
@@ -517,7 +517,7 @@ ${sections}
 </html>`;
 }
 
-// Publish button logic
+// Able to undo/redo actions (worked for once while devlopment then It stoped working and am not able to figure it out why)
 function publishPage() {
     showToast('🚀 Publishing Feature \n Is In production, \nFor now, use Export to download your HTML!');
 }
@@ -583,7 +583,7 @@ function autoSave() {
 // Auto-save every 30 seconds
 setInterval(autoSave, 30000);
 
-// Load on startup
+// what should be Load on startup 
 window.addEventListener('load', () => {
     const saved = localStorage.getItem('pagecraft_autosave');
     if (saved && confirm('Found auto-saved work. Restore?')) {
